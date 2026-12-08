@@ -4,7 +4,12 @@
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
   "d1_databases": [
-    { "binding": "DB", "database_name": "svhub-waitlist", "database_id": "REPLACE_WITH_DATABASE_ID" }
+    {
+      "binding": "DB",
+      "database_name": "svhub-waitlist",
+      // Placeholder: scripts/deploy.sh creates the database (EU) and fills in its id.
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
   ],
   "routes": [
     { "pattern": "svhub.at", "custom_domain": true },

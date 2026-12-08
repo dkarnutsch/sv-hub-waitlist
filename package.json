@@ -1,0 +1,11 @@
+{
+  "name": "svhub",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler d1 migrations apply DB --local && wrangler dev",
+    "deploy": "scripts/deploy.sh"
+  },
+  "devDependencies": {
+    "wrangler": "^4.158.0"
+  }
+}

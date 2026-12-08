@@ -1,23 +1,27 @@
 # svhub.at
 
-Statische Landingpage + Warteliste, komplett auf Cloudflare (Worker mit Static Assets + D1).
+Statische Landingpage + Warteliste, komplett auf Cloudflare (Worker mit Static Assets + D1 in der EU).
 
-## Einmalig einrichten
+## Deployment
+
+Jeder Push auf `main` deployt per GitHub Actions (`.github/workflows/deploy.yml`) auf svhub.at.
+Beim ersten Deploy legt `scripts/deploy.sh` die D1-Datenbank `svhub-waitlist` (EU) an und spielt `migrations/` ein.
+
+Einmalig im Repo unter Settings › Secrets and variables › Actions:
+- Secret `CLOUDFLARE_API_TOKEN` (Rechte: Workers Scripts, D1, Workers Routes, Zone DNS – jeweils Edit)
+- Variable `CLOUDFLARE_ACCOUNT_ID`
+
+Die Zone svhub.at muss im selben Cloudflare-Account liegen; bestehende DNS-Einträge für `svhub.at` / `www` vorher entfernen.
+
+## Lokal
 
 ```bash
-npx wrangler login
-npx wrangler d1 create svhub-waitlist        # database_id in wrangler.jsonc eintragen
-npx wrangler d1 execute svhub-waitlist --remote --file=schema.sql
-npx wrangler deploy
+npm install
+npm run dev
 ```
-
-Vorher in `public/impressum.html` und `public/datenschutz.html` `[STRASSE NR]` und `[E-MAIL]` ersetzen.
-Die Domain svhub.at muss als Zone im selben Cloudflare-Account liegen (bestehende DNS-Einträge für svhub.at / www entfernen).
 
 ## Warteliste ansehen / exportieren
 
 ```bash
 npx wrangler d1 execute svhub-waitlist --remote --command "SELECT * FROM waitlist ORDER BY created_at"
 ```
-
-Lokal testen: `npx wrangler d1 execute svhub-waitlist --local --file=schema.sql && npx wrangler dev`
