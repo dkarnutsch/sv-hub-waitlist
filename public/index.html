@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>svhub – Die Software für Sachverständige</title>
+<meta name="description" content="svhub – die Software für Sachverständige: Akt, Befundaufnahme, KI, Zeiterfassung und Honorarnote in einem System. Jetzt auf die Warteliste.">
+<link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23FF5B1F'/%3E%3C/svg%3E">
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #14161A; background: #F6F3EC; min-width: 0">
+
+<!-- NAV -->
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(246,243,236,0.92); border-bottom: 1px solid #D9D4C7">
+<nav aria-label="Hauptnavigation" style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<a href="#top" style="display: flex; align-items: baseline; gap: 2px; text-decoration: none; color: #14161A">
+<span style="font-family: 'Instrument Serif', serif; font-size: 32px; line-height: 1">svhub</span>
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #FF5B1F; display: inline-block"></span>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px; flex: 1 1 auto; justify-content: center">
+<a href="#funktionen" style="text-decoration: none">Funktionen</a>
+<a href="#integrationen" style="text-decoration: none">Integrationen</a>
+<a href="#ki" style="text-decoration: none">KI</a>
+<a href="#mitgestalten" style="text-decoration: none">Mitgestalten</a>
+<a href="#faq" style="text-decoration: none">Fragen</a>
+</div>
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="#warteliste" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #14161A; color: #F6F3EC; text-decoration: none; font-size: 15px; font-weight: 500">Auf die Warteliste</a>
+</div>
+</nav>
+</header>
+
+<!-- HERO -->
+<section id="top" class="plan" style="border-bottom: 1px solid #D9D4C7">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 480px; min-width: 0">
+<p style="margin: 0 0 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.04em; color: #5B6170; text-transform: uppercase">Made in Austria · Für Bausachverständige entwickelt</p>
+<h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(48px, 6vw, 80px); line-height: 1.02; letter-spacing: -0.01em">Die Software, die Sachverständige immer <span style="position: relative; display: inline-block; font-style: italic">vermisst<svg aria-hidden="true" viewBox="0 0 300 110" preserveAspectRatio="none" style="position: absolute; left: -6%; top: -8%; width: 112%; height: 122%; overflow: visible"><path d="M150 8 C 70 6, 10 26, 12 58 C 14 92, 110 104, 190 98 C 268 92, 296 66, 286 40 C 276 14, 214 4, 120 12" fill="none" stroke="#FF5B1F" stroke-width="4" stroke-linecap="round"></path></svg></span> haben.</h1>
+<p style="margin: 28px 0 0; max-width: 560px; font-size: 19px; line-height: 1.55; color: #3A3F4A">Für Gerichts- und Privatgutachten: svhub vereint Akt, Befundaufnahme, KI, Zeiterfassung und Kommunikation – und verbindet sich mit Ihrem Postfach, Ihrer Bank und Ihrer Buchhaltung.</p>
+<form id="warteliste" method="post" action="/api/waitlist" style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; max-width: 540px">
+<label for="hero-mail" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">E-Mail-Adresse</label>
+<input id="hero-mail" name="email" type="email" required autocomplete="email" placeholder="Ihre E-Mail-Adresse" style="flex: 1 1 260px; min-height: 52px; padding: 0 18px; border: 1px solid #14161A; border-radius: 12px; background: #FFFDF8; font: inherit; font-size: 16px; color: #14161A">
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none"><button type="submit" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 12px; background: #FF5B1F; color: #14161A; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Platz sichern</button>
+</form>
+<p style="margin: 14px 0 0; font-size: 14px; color: #5B6170">Kostenlos und unverbindlich · Vollständig DSGVO-konform · Hosting ausschließlich in der EU<br>Hinweise zur Verarbeitung Ihrer E-Mail-Adresse: <a href="/datenschutz">Datenschutzerklärung</a></p>
+</div>
+
+<!-- Akt-Karte -->
+<div style="flex: 1 1 460px; min-width: 0; position: relative; min-height: 560px">
+<svg aria-hidden="true" viewBox="0 0 520 560" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<g fill="none" stroke="#9AA0AC" stroke-width="1.25" stroke-dasharray="4 5">
+<path d="M96 70 C 140 80, 150 110, 150 140"></path>
+<path d="M440 92 C 410 100, 400 120, 390 140"></path>
+<path d="M80 470 C 120 470, 140 450, 150 430"></path>
+<path d="M450 470 C 420 466, 400 452, 390 432"></path>
+</g>
+</svg>
+<!-- fragments -->
+<div style="position: absolute; left: 0; top: 30px; padding: 10px 14px; border-radius: 10px; background: #FFFDF8; border: 1px solid #D9D4C7; font-size: 13px; transform: rotate(-3deg)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5B6170; display: block">E-MAIL</span>Auftrag_Hausverwaltung.pdf</div>
+<div style="position: absolute; right: 0; top: 48px; padding: 10px 14px; border-radius: 10px; background: #FFFDF8; border: 1px solid #D9D4C7; font-size: 13px; transform: rotate(2deg)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5B6170; display: block">KALENDER</span>Ortstermin · Di 09:00</div>
+<div style="position: absolute; left: 0; bottom: 64px; padding: 10px 14px; border-radius: 10px; background: #FFFDF8; border: 1px solid #D9D4C7; font-size: 13px; transform: rotate(2deg)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5B6170; display: block">FOTO</span>IMG_4821.jpg</div>
+<div style="position: absolute; right: 0; bottom: 64px; padding: 10px 14px; border-radius: 10px; background: #FFFDF8; border: 1px solid #D9D4C7; font-size: 13px; transform: rotate(-2deg)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5B6170; display: block">BANK</span>Zahlung eingegangen</div>
+<!-- Maßkette -->
+<div aria-hidden="true" style="position: absolute; left: 22%; right: 22%; top: 112px; display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5B6170">
+<span style="width: 1px; height: 12px; background: #5B6170"></span><span style="flex: 1; height: 1px; background: #5B6170"></span><span>1 AKT · ALLES DRIN</span><span style="flex: 1; height: 1px; background: #5B6170"></span><span style="width: 1px; height: 12px; background: #5B6170"></span>
+</div>
+<!-- card -->
+<article class="akt" style="position: absolute; left: 22%; right: 22%; top: 140px; min-width: 260px; background: #FFFDF8; border: 1px solid #14161A; border-radius: 16px; padding: 22px; box-shadow: 0 1px 0 #14161A, 0 18px 40px rgba(20,22,26,0.08)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6170">AKT 2027/014</span>
+<span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: #E6EBFF; color: #1F4BFF; font-weight: 500">Privatgutachten</span>
+</div>
+<h2 style="margin: 10px 0 14px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1.1">Feuchtigkeitsschaden Wohnhaus, Salzburg</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; font-size: 12px; color: #5B6170; padding-bottom: 14px; border-bottom: 1px dashed #D9D4C7">
+<div>Auftraggeber<br><span style="color: #14161A; font-size: 13px">Hausverwaltung</span></div>
+<div>Zeichen<br><span style="color: #14161A; font-size: 13px; font-family: 'JetBrains Mono', monospace">HV-2027-118</span></div>
+<div>Frist<br><span style="display: inline-block; margin-top: 2px; color: #14161A; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1.5px solid #FF5B1F">14.03.2027</span></div>
+<div>Beteiligte<br><span style="color: #14161A; font-size: 13px">Eigentümer, Versicherung</span></div>
+</div>
+<ul style="list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; font-size: 13px">
+<li style="display: flex; gap: 10px; align-items: center"><span style="width: 18px; height: 18px; border-radius: 50%; background: #14161A; color: #F6F3EC; font-size: 11px; display: inline-flex; align-items: center; justify-content: center">✓</span>Auftrag aus E-Mail übernommen</li>
+<li style="display: flex; gap: 10px; align-items: center"><span style="width: 18px; height: 18px; border-radius: 50%; background: #14161A; color: #F6F3EC; font-size: 11px; display: inline-flex; align-items: center; justify-content: center">✓</span>24 Fotos · 6 im Plan verortet</li>
+<li style="display: flex; gap: 10px; align-items: center"><span style="width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #14161A"></span>KI-Befund · 3 Vorschläge offen</li>
+<li style="display: flex; gap: 10px; align-items: center"><span style="width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #14161A"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">06:40 h · 84 km</span>erfasst</li>
+<li style="display: flex; gap: 10px; align-items: center"><span style="width: 18px; height: 18px; border-radius: 50%; border: 1.5px dashed #5B6170"></span>Honorarnote · Entwurf</li>
+</ul>
+</article>
+</div>
+</div>
+</section>
+
+<!-- PROBLEM -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 112px 24px 96px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 520px">
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B6170">01 · DAS PROBLEM</p>
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 4.6vw, 60px); line-height: 1.05">Ein Gutachten. Acht Programme.</h2>
+</div>
+<p style="flex: 1 1 380px; margin: 0; font-size: 18px; line-height: 1.6; color: #3A3F4A">Sie sind Sachverständiger, kein Systemadministrator. Trotzdem entsteht jedes Gutachten zwischen Textverarbeitung, Tabellen, Postfach und Fotoordner – und abends folgt die Honorarnote.</p>
+</div>
+<ol style="list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border-top: 1px solid #14161A; border-left: 1px solid #D9D4C7">
+<li style="padding: 22px; border-right: 1px solid #D9D4C7; border-bottom: 1px solid #D9D4C7"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6170">01</span><p style="margin: 8px 0 4px; font-weight: 600">Textverarbeitung</p><p style="margin: 0; font-size: 14px; color: #5B6170">Gutachten und Briefe</p></li>
+<li style="padding: 22px; border-right: 1px solid #D9D4C7; border-bottom: 1px solid #D9D4C7"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6170">02</span><p style="margin: 8px 0 4px; font-weight: 600">Tabellen</p><p style="margin: 0; font-size: 14px; color: #5B6170">Zeiten und Honorare</p></li>
+<li style="padding: 22px; border-right: 1px solid #D9D4C7; border-bottom: 1px solid #D9D4C7"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6170">03</span><p style="margin: 8px 0 4px; font-weight: 600">Postfach</p><p style="margin: 0; font-size: 14px; color: #5B6170">Aufträge und Schriftverkehr</p></li>
+<li style="padding: 22px; border-right: 1px solid #D9D4C7; border-bottom: 1px solid #D9D4C7"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6170">04</span><p style="margin: 8px 0 4px; font-weight: 600">Fotoordner</p><p style="margin: 0; font-size: 14px; color: #5B6170">Befund vom Ortstermin</p></li>
+<li style="padding: 22px; border-right: 1px solid #D9D4C7; border-bottom: 1px solid #D9D4C7"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6170">05</span><p style="margin: 8px 0 4px; font-weight: 600">Kalender</p><p style="margin: 0; font-size: 14px; color: #5B6170">Ortstermine und Fristen</p></li>
+<li style="padding: 22px; border-right: 1px solid #D9D4C7; border-bottom: 1px solid #D9D4C7"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6170">06</span><p style="margin: 8px 0 4px; font-weight: 600">Rechnungsprogramm</p><p style="margin: 0; font-size: 14px; color: #5B6170">Honorarnoten</p></li>
+<li style="padding: 22px; border-right: 1px solid #D9D4C7; border-bottom: 1px solid #D9D4C7"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6170">07</span><p style="margin: 8px 0 4px; font-weight: 600">Banking</p><p style="margin: 0; font-size: 14px; color: #5B6170">Zahlungseingänge</p></li>
+<li style="padding: 22px; border-right: 1px solid #D9D4C7; border-bottom: 1px solid #D9D4C7"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6170">08</span><p style="margin: 8px 0 4px; font-weight: 600">Cloud-Ablage</p><p style="margin: 0; font-size: 14px; color: #5B6170">Pläne und Unterlagen</p></li>
+</ol>
+</section>
+
+<!-- LÜCKE -->
+<section style="background: #ECE7DC; border-top: 1px solid #D9D4C7; border-bottom: 1px solid #D9D4C7">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 360px">
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B6170">02 · DIE LÜCKE</p>
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(36px, 4vw, 52px); line-height: 1.05">Es gibt Werkzeuge. Aber kein System.</h2>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.6; color: #3A3F4A">Gutachten-Programme, Rechnungsprogramme, Zeiterfassungen – jedes kennt nur einen Teil. Keines kennt den ganzen Akt.</p>
+</div>
+<div style="flex: 1 1 520px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px">
+<div style="padding: 18px 22px; border-radius: 999px; border: 1px solid #14161A; background: #F6F3EC; font-size: 15px">Gutachten-Tools</div>
+<div style="padding: 18px 22px; border-radius: 999px; border: 1px solid #14161A; background: #F6F3EC; font-size: 15px">Rechnungsprogramme</div>
+<div style="width: 156px; height: 156px; border-radius: 50%; border: 2px dashed #FF5B1F; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #F6F3EC">
+<span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1">svhub</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5B6170">DIE FEHLENDE MITTE</span>
+</div>
+<div style="padding: 18px 22px; border-radius: 999px; border: 1px solid #14161A; background: #F6F3EC; font-size: 15px">Zeiterfassungen</div>
+</div>
+</div>
+</section>
+
+<!-- FUNKTIONEN -->
+<section id="funktionen" style="max-width: 1200px; margin: 0 auto; padding: 112px 24px">
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B6170">03 · DIE LÖSUNG</p>
+<h2 style="margin: 0; max-width: 760px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 4.6vw, 60px); line-height: 1.05">Vom Auftrag zur Honorarnote. Ohne Medienbruch.</h2>
+<div style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<!-- iPad -->
+<div style="flex: 1 1 560px; min-width: 0; background: #14161A; border-radius: 32px; padding: 16px">
+<div style="background: #FFFDF8; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #5B6170">
+<span style="font-family: 'JetBrains Mono', monospace">AKT 2027/014 · BEFUND</span>
+<span>Nordseite, Sockelbereich</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<div style="aspect-ratio: 4 / 3; border-radius: 10px; background: #D8D2C4; position: relative; overflow: hidden"><svg aria-hidden="true" viewBox="0 0 120 90" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M30 0 L38 30 L32 52 L44 90" fill="none" stroke="#6E675A" stroke-width="2"></path><circle cx="36" cy="40" r="16" fill="none" stroke="#FF5B1F" stroke-width="2.5"></circle></svg></div>
+<div style="aspect-ratio: 4 / 3; border-radius: 10px; background: #CFC8B8; position: relative; overflow: hidden"><svg aria-hidden="true" viewBox="0 0 120 90" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M0 62 H120" stroke="#6E675A" stroke-width="2"></path><path d="M0 62 C 30 50, 60 70, 120 54 V90 H0Z" fill="#B9B09D"></path></svg></div>
+<div style="aspect-ratio: 4 / 3; border-radius: 10px; background: #DDD7CA; position: relative; overflow: hidden"><svg aria-hidden="true" viewBox="0 0 120 90" style="position: absolute; inset: 0; width: 100%; height: 100%"><rect x="20" y="20" width="80" height="50" fill="none" stroke="#6E675A" stroke-width="1.5"></rect><path d="M20 70 L60 40 L100 70" fill="none" stroke="#6E675A" stroke-width="1.5"></path></svg></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="font-size: 13px; padding: 4px 12px; border-radius: 999px; background: #ECE7DC">Riss</span>
+<span style="font-size: 13px; padding: 4px 12px; border-radius: 999px; background: #ECE7DC; font-family: 'JetBrains Mono', monospace">3 mm</span>
+<span style="font-size: 13px; padding: 4px 12px; border-radius: 999px; background: #ECE7DC">Sockel</span>
+<span style="font-size: 13px; padding: 4px 12px; border-radius: 999px; background: #ECE7DC">Nordseite</span>
+<span style="font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px dashed #9AA0AC; color: #5B6170">+ Diktat</span>
+</div>
+<div style="border: 1px solid #D9D4C7; border-radius: 12px; padding: 18px">
+<p style="margin: 0 0 10px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-family: 'JetBrains Mono', monospace; color: #1F4BFF">KI-VORSCHLAG – SIE ENTSCHEIDEN</p>
+<p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 20px; line-height: 1.4">An der Nordfassade zeigt sich im <span style="background: #FFE3D6">Sockelbereich</span> ein vertikal verlaufender <span style="background: #FFE3D6">Riss mit einer Breite von ca. 3 mm</span>. Die angrenzenden Putzflächen weisen Verfärbungen auf, die auf eine länger andauernde Durchfeuchtung hindeuten.</p>
+<div style="margin-top: 16px; display: flex; gap: 10px">
+<button type="button" tabindex="-1" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: #14161A; color: #F6F3EC; font: inherit; font-size: 14px; font-weight: 500">Übernehmen</button>
+<button type="button" tabindex="-1" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #14161A; background: transparent; color: #14161A; font: inherit; font-size: 14px; font-weight: 500">Anpassen</button>
+</div>
+</div>
+</div>
+</div>
+<!-- feature list -->
+<ol style="flex: 1 1 380px; list-style: none; margin: 0; padding: 0; border-top: 1px solid #14161A">
+<li style="padding: 20px 0; border-bottom: 1px solid #D9D4C7; display: flex; gap: 18px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B6170; padding-top: 4px">01</span><div><p style="margin: 0; font-size: 18px; font-weight: 600">Der Akt</p><p style="margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: #5B6170">Legt sich aus Auftrags-E-Mail oder Beweisbeschluss selbst an – mit Auftraggeber, Zeichen, Beteiligten und Frist.</p></div></li>
+<li style="padding: 20px 0; border-bottom: 1px solid #D9D4C7; display: flex; gap: 18px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B6170; padding-top: 4px">02</span><div><p style="margin: 0; font-size: 18px; font-weight: 600">Befundaufnahme</p><p style="margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: #5B6170">Fotos am iPad bearbeiten, markieren, im Plan verorten und diktieren – auch offline.</p></div></li>
+<li style="padding: 20px 0; border-bottom: 1px solid #D9D4C7; display: flex; gap: 18px; align-items: flex-start"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #14161A; width: 28px; height: 28px; border-radius: 50%; background: #FF5B1F; display: inline-flex; align-items: center; justify-content: center; flex: none">03</span><div><p style="margin: 0; font-size: 18px; font-weight: 600">KI-Befund</p><p style="margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: #3A3F4A">Aus Fotos und Stichworten entstehen Absätze im Gutachtenstil. Sie prüfen, ändern, übernehmen.</p><a href="#ki" style="display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 500">Mehr zum KI-Befund →</a></div></li>
+<li style="padding: 20px 0; border-bottom: 1px solid #D9D4C7; display: flex; gap: 18px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B6170; padding-top: 4px">04</span><div><p style="margin: 0; font-size: 18px; font-weight: 600">Zeit &amp; Gebühren</p><p style="margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: #5B6170">Timer und Kilometer je Akt – daraus mit einem Klick die Honorarnote: nach GebAG oder nach Ihrem Stundensatz.</p></div></li>
+<li style="padding: 20px 0; border-bottom: 1px solid #D9D4C7; display: flex; gap: 18px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B6170; padding-top: 4px">05</span><div><p style="margin: 0; font-size: 18px; font-weight: 600">Planung</p><p style="margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: #5B6170">Ortstermine, Fristen und Auslastung im Kalender – live für das ganze Büro.</p></div></li>
+<li style="padding: 20px 0; border-bottom: 1px solid #D9D4C7; display: flex; gap: 18px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B6170; padding-top: 4px">06</span><div><p style="margin: 0; font-size: 18px; font-weight: 600">Postfach</p><p style="margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: #5B6170">E-Mails landen automatisch im richtigen Akt – in Ihrem bestehenden Postfach.</p></div></li>
+</ol>
+</div>
+</section>
+
+<!-- KI -->
+<section id="ki" style="background: #FFFDF8; border-top: 1px solid #D9D4C7; border-bottom: 1px solid #D9D4C7">
+<div style="max-width: 1200px; margin: 0 auto; padding: 112px 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 560px">
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B6170">04 · KI</p>
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 4.6vw, 60px); line-height: 1.05">KI in jedem Schritt. Die Expertise bleibt bei Ihnen.</h2>
+</div>
+<p style="flex: 1 1 360px; margin: 0; font-size: 18px; line-height: 1.6; color: #3A3F4A">svhub denkt KI in allen Abläufen mit – vom Auftrag bis zur Honorarnote. Sie nimmt Ihnen Routinearbeit ab, beurteilt aber nichts. Befund, Bewertung und Unterschrift bleiben Ihre.</p>
+</div>
+<div style="margin-top: 56px; overflow-x: auto">
+<table style="width: 100%; min-width: 720px; border-collapse: collapse; font-size: 15px; line-height: 1.5">
+<thead>
+<tr style="border-bottom: 1px solid #14161A; text-align: left">
+<th scope="col" style="padding: 0 16px 14px 0; width: 18%; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: #5B6170">SCHRITT</th>
+<th scope="col" style="padding: 0 16px 14px 0; width: 46%; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: #1F4BFF">KI SCHLÄGT VOR</th>
+<th scope="col" style="padding: 0 0 14px 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: #14161A"><span style="padding: 2px 8px; border-radius: 999px; background: #FF5B1F">SIE ENTSCHEIDEN</span></th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom: 1px solid #D9D4C7"><th scope="row" style="padding: 18px 16px 18px 0; text-align: left; font-weight: 600">Auftrag</th><td style="padding: 18px 16px 18px 0; color: #3A3F4A">Liest Auftraggeber, Fragestellung, Beteiligte und Fristen aus Mail oder Beweisbeschluss aus</td><td style="padding: 18px 0">Ob der Akt so stimmt</td></tr>
+<tr style="border-bottom: 1px solid #D9D4C7"><th scope="row" style="padding: 18px 16px 18px 0; text-align: left; font-weight: 600">Ortstermin</th><td style="padding: 18px 16px 18px 0; color: #3A3F4A">Verschriftlicht Diktate, ordnet Fotos Räumen und Planpunkten zu</td><td style="padding: 18px 0">Was festgehalten wird</td></tr>
+<tr style="border-bottom: 1px solid #D9D4C7"><th scope="row" style="padding: 18px 16px 18px 0; text-align: left; font-weight: 600">Befund</th><td style="padding: 18px 16px 18px 0; color: #3A3F4A">Formuliert Textvorschläge im Gutachtenstil aus Fotos und Stichworten</td><td style="padding: 18px 0">Jeden Satz: übernehmen, ändern oder verwerfen</td></tr>
+<tr style="border-bottom: 1px solid #D9D4C7"><th scope="row" style="padding: 18px 16px 18px 0; text-align: left; font-weight: 600">Gutachten</th><td style="padding: 18px 16px 18px 0; color: #3A3F4A">Prüft auf Vollständigkeit, einheitliche Begriffe und offene Fragen</td><td style="padding: 18px 0">Beurteilung, Schlussfolgerung, Unterschrift</td></tr>
+<tr style="border-bottom: 1px solid #D9D4C7"><th scope="row" style="padding: 18px 16px 18px 0; text-align: left; font-weight: 600">Postfach</th><td style="padding: 18px 16px 18px 0; color: #3A3F4A">Ordnet E-Mails und Anhänge dem richtigen Akt zu</td><td style="padding: 18px 0">Was Sie antworten</td></tr>
+<tr style="border-bottom: 1px solid #D9D4C7"><th scope="row" style="padding: 18px 16px 18px 0; text-align: left; font-weight: 600">Abrechnung</th><td style="padding: 18px 16px 18px 0; color: #3A3F4A">Schlägt Zeitbuchungen und Positionen der Honorarnote vor</td><td style="padding: 18px 0">Was verrechnet wird</td></tr>
+</tbody>
+</table>
+</div>
+<ul style="list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<li style="padding: 20px; border-radius: 14px; background: #F6F3EC; border: 1px solid #D9D4C7"><p style="margin: 0 0 6px; font-weight: 600">Keine fachliche Beurteilung</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5B6170">Die KI bewertet keine Schäden und zieht keine Schlüsse. Das bleibt Ihre Expertise.</p></li>
+<li style="padding: 20px; border-radius: 14px; background: #F6F3EC; border: 1px solid #D9D4C7"><p style="margin: 0 0 6px; font-weight: 600">Nichts ohne Ihre Freigabe</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5B6170">Jeder Vorschlag ist als KI-Vorschlag gekennzeichnet und wird erst mit Ihrer Bestätigung übernommen.</p></li>
+<li style="padding: 20px; border-radius: 14px; background: #F6F3EC; border: 1px solid #D9D4C7"><p style="margin: 0 0 6px; font-weight: 600">KI-Verarbeitung in der EU</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5B6170">Ihre Daten werden ausschließlich in der EU verarbeitet und nicht zum Training von KI-Modellen verwendet.</p></li>
+</ul>
+</div>
+</section>
+
+<!-- INTEGRATIONEN -->
+<section id="integrationen" class="planDark" style="color: #F6F3EC">
+<div style="max-width: 1200px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 380px">
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A3A9B5">05 · INTEGRATIONEN</p>
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 4.6vw, 60px); line-height: 1.05">Was Sie nutzen, bleibt. svhub verbindet es.</h2>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.6; color: #C9CDD5">Postfach, Kalender, Bank, Buchhaltung und Ablage laufen in einem Kern zusammen. Welche Verbindung als Nächstes kommt, entscheiden die Mitglieder der Warteliste.</p>
+<ul style="list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
+<li style="display: flex; align-items: center; gap: 12px"><span style="width: 44px; height: 22px; border-radius: 999px; background: #F6F3EC"></span>Zum Start verfügbar</li>
+<li style="display: flex; align-items: center; gap: 12px"><span style="width: 44px; height: 22px; border-radius: 999px; border: 1.5px solid #F6F3EC"></span>In Planung</li>
+<li style="display: flex; align-items: center; gap: 12px"><span style="width: 44px; height: 22px; border-radius: 999px; border: 1.5px dashed #A3A9B5"></span>Per Abstimmung</li>
+</ul>
+</div>
+<!-- orbit -->
+<div style="flex: 1 1 560px; min-width: 0; display: flex; justify-content: center">
+<div style="position: relative; width: min(640px, 100%); aspect-ratio: 1 / 1; font-size: 13px">
+<div style="position: absolute; left: 31.25%; top: 31.25%; width: 37.5%; height: 37.5%; border-radius: 50%; border: 1px solid #3A3F4A"></div>
+<div style="position: absolute; left: 18.75%; top: 18.75%; width: 62.5%; height: 62.5%; border-radius: 50%; border: 1px solid #2C3038"></div>
+<div style="position: absolute; left: 9.375%; top: 9.375%; width: 81.25%; height: 81.25%; border-radius: 50%; border: 1px dashed #2C3038"></div>
+<div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 14px 22px; border-radius: 14px; background: #FF5B1F; color: #14161A; font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1">svhub</div>
+<!-- ring 1 Kommunikation -->
+<span style="position: absolute; left: 50%; top: 31.25%; transform: translate(-50%, -50%); padding: 7px 14px; border-radius: 999px; background: #F6F3EC; color: #14161A; white-space: nowrap">Outlook</span>
+<span style="position: absolute; left: 68.75%; top: 50%; transform: translate(-50%, -50%); padding: 7px 14px; border-radius: 999px; background: #F6F3EC; color: #14161A; white-space: nowrap">Gmail</span>
+<span style="position: absolute; left: 50%; top: 68.75%; transform: translate(-50%, -50%); padding: 7px 14px; border-radius: 999px; background: #F6F3EC; color: #14161A; white-space: nowrap">IMAP-Postfach</span>
+<span style="position: absolute; left: 31.25%; top: 50%; transform: translate(-50%, -50%); padding: 7px 14px; border-radius: 999px; background: #F6F3EC; color: #14161A; white-space: nowrap">Kalender</span>
+<!-- ring 2 Finanzen -->
+<span style="position: absolute; left: 72%; top: 28%; transform: translate(-50%, -50%); padding: 7px 14px; border-radius: 999px; background: #F6F3EC; color: #14161A; white-space: nowrap">sevdesk</span>
+<span style="position: absolute; left: 72%; top: 72%; transform: translate(-50%, -50%); padding: 7px 14px; border-radius: 999px; border: 1.5px solid #F6F3EC; background: #0F1115; white-space: nowrap">Bankkonto</span>
+<span style="position: absolute; left: 28%; top: 72%; transform: translate(-50%, -50%); padding: 7px 14px; border-radius: 999px; border: 1.5px solid #F6F3EC; background: #0F1115; white-space: nowrap">BMD / RZL</span>
+<span style="position: absolute; left: 28%; top: 28%; transform: translate(-50%, -50%); padding: 7px 14px; border-radius: 999px; border: 1.5px solid #F6F3EC; background: #0F1115; white-space: nowrap">E-Rechnung</span>
+<!-- ring 3 Justiz & Dokumente -->
+<span style="position: absolute; left: 50%; top: 9.375%; transform: translate(-50%, -50%); padding: 7px 14px; border-radius: 999px; border: 1.5px dashed #A3A9B5; background: #0F1115; white-space: nowrap">Cloud-Ablage</span>
+<span style="position: absolute; left: 88%; top: 50%; transform: translate(-50%, -50%); padding: 7px 14px; border-radius: 999px; background: #F6F3EC; color: #14161A; white-space: nowrap">Word / PDF</span>
+<span style="position: absolute; left: 50%; top: 90.625%; transform: translate(-50%, -50%); padding: 7px 14px; border-radius: 999px; border: 1.5px dashed #A3A9B5; background: #0F1115; white-space: nowrap">ID Austria</span>
+<span style="position: absolute; left: 12%; top: 50%; transform: translate(-50%, -50%); padding: 7px 14px; border-radius: 999px; border: 1.5px solid #F6F3EC; background: #0F1115; white-space: nowrap">REST-API</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ABLAUF -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 112px 24px">
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B6170">06 · DER ABLAUF</p>
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 4.6vw, 60px); line-height: 1.05">Ein Akt, von Anfang bis Ende.</h2>
+<div aria-hidden="true" style="margin-top: 56px; display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5B6170">
+<span style="width: 1px; height: 14px; background: #14161A"></span><span style="flex: 1; height: 1px; background: #14161A"></span><span>AUFTRAG → ZAHLUNG</span><span style="flex: 1; height: 1px; background: #14161A"></span><span style="width: 1px; height: 14px; background: #14161A"></span>
+</div>
+<ol style="list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px">
+<li><span style="display: inline-flex; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #14161A; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px">1</span><p style="margin: 14px 0 6px; font-weight: 600; font-size: 17px">Auftrag kommt per E-Mail</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5B6170">svhub legt den Akt an und liest Auftrag oder Beweisbeschluss aus.</p></li>
+<li><span style="display: inline-flex; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #14161A; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px">2</span><p style="margin: 14px 0 6px; font-weight: 600; font-size: 17px">Ortstermin mit dem iPad</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5B6170">Fotos, Markierungen und Diktat – direkt im Akt.</p></li>
+<li><span style="display: inline-flex; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #14161A; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px">3</span><p style="margin: 14px 0 6px; font-weight: 600; font-size: 17px">Befund und Gutachten</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5B6170">KI-Vorschläge im Gutachtenstil, Export als Word oder PDF.</p></li>
+<li><span style="display: inline-flex; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #14161A; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px">4</span><p style="margin: 14px 0 6px; font-weight: 600; font-size: 17px">Übergabe</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5B6170">Gutachten an Auftraggeber oder Gericht senden – direkt aus dem Akt.</p></li>
+<li><span style="display: inline-flex; width: 36px; height: 36px; border-radius: 50%; background: #FF5B1F; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px">5</span><p style="margin: 14px 0 6px; font-weight: 600; font-size: 17px">Honorarnote und Zahlung</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5B6170">Aus erfassten Zeiten – die Zahlung wird erkannt.</p></li>
+</ol>
+</section>
+
+<!-- GRÜNDER -->
+<section id="gruender" style="background: #ECE7DC; border-top: 1px solid #D9D4C7; border-bottom: 1px solid #D9D4C7">
+<div style="max-width: 1200px; margin: 0 auto; padding: 112px 24px">
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B6170">07 · FÜR GRÜNDER</p>
+<h2 style="margin: 0; max-width: 720px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 4.6vw, 60px); line-height: 1.05">Starten Sie Ihr Büro so, wie Sie es in zehn Jahren haben wollen.</h2>
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<article style="background: #F6F3EC; border: 1px solid #D9D4C7; border-radius: 16px; padding: 28px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6170">A</p>
+<h3 style="margin: 12px 0 8px; font-size: 20px; font-weight: 600">Vom ersten Akt an digital</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5B6170">Keine Altlasten, keine Excel-Brücken. Ihre Abläufe entstehen gleich in einem System.</p>
+</article>
+<article style="background: #F6F3EC; border: 1px solid #D9D4C7; border-radius: 16px; padding: 28px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6170">B</p>
+<h3 style="margin: 12px 0 8px; font-size: 20px; font-weight: 600">Wächst mit Ihrem Büro</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5B6170">Vom Einzelbüro bis zum Partnerbüro mit Assistenz – Rollen, Planung und Auswertungen inklusive.</p>
+</article>
+<article style="background: #14161A; color: #F6F3EC; border-radius: 16px; padding: 28px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3A9B5">C</p>
+<h3 style="margin: 12px 0 8px; font-size: 20px; font-weight: 600">Gründerkonditionen</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9CDD5">Mitglieder der Warteliste erhalten zum Start besondere Konditionen.</p>
+<a href="#warteliste" style="display: inline-block; margin-top: 16px; color: #F6F3EC; font-size: 15px; font-weight: 500">Platz sichern →</a>
+</article>
+</div>
+</div>
+</section>
+
+<!-- MITGESTALTEN -->
+<section id="mitgestalten" class="plan" style="border-bottom: 1px solid #D9D4C7">
+<div style="max-width: 1200px; margin: 0 auto; padding: 112px 24px">
+<div style="border: 2px dashed #FF5B1F; border-radius: 24px; background: #FFFDF8; padding: clamp(28px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 460px; min-width: 0">
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B6170">08 · MITGESTALTEN</p>
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 4.6vw, 60px); line-height: 1.05">Wir suchen Mitstreiter.</h2>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.6; color: #3A3F4A">Sie sind neu als Sachverständiger tätig oder gerade auf dem Weg dorthin – und haben eine klare Vorstellung, wie Ihr Büro arbeiten soll? Dann bauen wir svhub gemeinsam: mit Ihren Abläufen, Ihren Ideen und Ihrer Kritik.</p>
+<a href="#warteliste" style="margin-top: 32px; display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 12px; background: #14161A; color: #F6F3EC; text-decoration: none; font-size: 16px; font-weight: 600">Ich möchte mitgestalten</a>
+<p style="margin: 14px 0 0; font-size: 14px; color: #5B6170">Kurzes, unverbindliches Kennenlerngespräch – online.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+<div>
+<p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6170">WAS SIE BEKOMMEN</p>
+<ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5">
+<li>Direkter Draht zum Entwicklungsteam</li>
+<li>Früher Zugang zu jeder neuen Funktion</li>
+<li>Ihre Abläufe als Vorlage für das Produkt</li>
+</ul>
+</div>
+<div>
+<p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6170">WAS WIR UNS WÜNSCHEN</p>
+<ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5">
+<li>Offenheit für neue Abläufe</li>
+<li>Zeit für Feedback und Tests</li>
+<li>Freude daran, etwas Neues mitzubauen</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- VERTRAUEN -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 112px 24px 96px">
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B6170">SICHERHEIT &amp; DATENSCHUTZ</p>
+<h2 style="margin: 0 0 40px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(36px, 4vw, 52px); line-height: 1.05">Ihre Daten bleiben in der EU.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border-top: 1px solid #14161A">
+<div style="padding: 24px 24px 24px 0; border-bottom: 1px solid #D9D4C7"><p style="margin: 0 0 6px; font-weight: 600">Made in Austria</p><p style="margin: 0; font-size: 15px; color: #5B6170; line-height: 1.5">Entwickelt für österreichische Abläufe – bei Gerichts- und Privatgutachten.</p></div>
+<div style="padding: 24px 24px 24px 0; border-bottom: 1px solid #D9D4C7"><p style="margin: 0 0 6px; font-weight: 600">Hosting ausschließlich in der EU</p><p style="margin: 0; font-size: 15px; color: #5B6170; line-height: 1.5">Server, Backups und KI-Verarbeitung in Rechenzentren innerhalb der EU.</p></div>
+<div style="padding: 24px 24px 24px 0; border-bottom: 1px solid #D9D4C7"><p style="margin: 0 0 6px; font-weight: 600">Regelmäßige Backups</p><p style="margin: 0; font-size: 15px; color: #5B6170; line-height: 1.5">Automatische Sicherungen – gesetzliche Aufbewahrungspflichten erfüllt.</p></div>
+<div style="padding: 24px 0; border-bottom: 1px solid #D9D4C7"><p style="margin: 0 0 6px; font-weight: 600">Vollständig DSGVO-konform</p><p style="margin: 0; font-size: 15px; color: #5B6170; line-height: 1.5">Auftragsverarbeitungsvertrag inklusive, regelmäßige Sicherheitsupdates.</p></div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 112px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 300px">
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B6170">09 · FRAGEN</p>
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(36px, 4vw, 52px); line-height: 1.05">Häufige Fragen</h2>
+</div>
+<div style="flex: 2 1 560px; border-top: 1px solid #14161A">
+<details open style="border-bottom: 1px solid #D9D4C7; padding: 20px 0"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 600">Wann startet svhub?<span aria-hidden="true">–</span></summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #5B6170">Die ersten Zugänge werden in Wellen freigeschaltet. Wer auf der Warteliste steht, erfährt es zuerst.</p></details>
+<details style="border-bottom: 1px solid #D9D4C7; padding: 20px 0"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 600">Schreibt die KI meine Gutachten?<span aria-hidden="true">+</span></summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #5B6170">Nein. Die KI macht Vorschläge und nimmt Routinearbeit ab. Befund, Beurteilung und Unterschrift bleiben bei Ihnen.</p></details>
+<details style="border-bottom: 1px solid #D9D4C7; padding: 20px 0"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 600">Wo liegen meine Daten?<span aria-hidden="true">+</span></summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #5B6170">Ausschließlich in Rechenzentren innerhalb der EU – inklusive Backups und KI-Verarbeitung. svhub ist vollständig DSGVO-konform.</p></details>
+</div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="plan" style="border-top: 1px solid #D9D4C7">
+<div style="max-width: 880px; margin: 0 auto; padding: 120px 24px; text-align: center">
+<p style="margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B6170">10 · WARTELISTE</p>
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(44px, 5.4vw, 72px); line-height: 1.02">Sichern Sie sich Ihren Platz.</h2>
+<p style="margin: 20px auto 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #3A3F4A">Früher Zugang, Gründerkonditionen und Mitsprache bei den nächsten Funktionen.</p>
+<form method="post" action="/api/waitlist" style="margin: 36px auto 0; display: flex; flex-wrap: wrap; gap: 10px; max-width: 540px; justify-content: center">
+<label for="cta-mail" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">E-Mail-Adresse</label>
+<input id="cta-mail" name="email" type="email" required autocomplete="email" placeholder="Ihre E-Mail-Adresse" style="flex: 1 1 260px; min-height: 52px; padding: 0 18px; border: 1px solid #14161A; border-radius: 12px; background: #FFFDF8; font: inherit; font-size: 16px; color: #14161A">
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none"><button type="submit" style="min-height: 52px; padding: 0 24px; border: 0; border-radius: 12px; background: #FF5B1F; color: #14161A; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Platz sichern</button>
+</form>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background: #0F1115; color: #C9CDD5">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-start; font-size: 14px">
+<div>
+<p style="margin: 0; display: flex; align-items: baseline; gap: 2px; color: #F6F3EC"><span style="font-family: 'Instrument Serif', serif; font-size: 28px; line-height: 1">svhub</span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FF5B1F; display: inline-block"></span></p>
+<p style="margin: 10px 0 0">Die Komplettsoftware für Sachverständige.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<a href="/impressum" style="color: #C9CDD5">Impressum</a>
+<a href="/datenschutz" style="color: #C9CDD5">Datenschutz</a>
+</div>
+<p style="margin: 0; width: 100%; font-size: 13px; color: #A3A9B5">Daniel Karnutsch · Koppl, Österreich</p>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
