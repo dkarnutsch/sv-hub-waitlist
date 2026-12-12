@@ -10,6 +10,7 @@ Beim ersten Deploy legt `scripts/deploy.sh` die D1-Datenbank `svhub-waitlist` (E
 Einmalig im Repo unter Settings › Secrets and variables › Actions:
 - Secret `CLOUDFLARE_API_TOKEN` (Rechte: Workers Scripts, D1, Workers Routes, Zone DNS – jeweils Edit)
 - Variable `CLOUDFLARE_ACCOUNT_ID`
+- Optional: Secret `SLACK_WEBHOOK_URL` – Slack Incoming Webhook (api.slack.com/apps › Incoming Webhooks › Channel wählen). Bei jeder bestätigten Anmeldung (Klick auf den Link in der Bestätigungsmail) kommt dann eine Nachricht mit der E-Mail-Adresse in den Channel. Ohne das Secret wird nichts gesendet.
 
 Einmalig für die Bestätigungsmails (Double-Opt-In) Email Sending für die Subdomain `mail.svhub.at` aktivieren (legt dort SPF/DKIM-Einträge an), im Dashboard unter Email Service oder mit:
 

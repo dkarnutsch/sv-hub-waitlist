@@ -4,11 +4,11 @@ const TOKEN_TTL = "-7 days"; // Bestätigungslink gilt 7 Tage, danach wird der E
 const RESEND_AFTER = "-10 minutes"; // Mails an dieselbe Adresse höchstens alle 10 Minuten
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/waitlist" && request.method === "POST") return signup(request, env, url);
     if (url.pathname === "/api/confirm" && request.method === "GET") return confirmPage(url);
-    if (url.pathname === "/api/confirm" && request.method === "POST") return confirm(request, env, url);
+    if (url.pathname === "/api/confirm" && request.method === "POST") return confirm(request, env, url, ctx);
     if (url.pathname.startsWith("/api/")) return new Response("Not found", { status: 404 });
     return env.ASSETS.fetch(request);
   },
@@ -76,7 +76,7 @@ function confirmPage(url) {
   );
 }
 
-async function confirm(request, env, url) {
+async function confirm(request, env, url, ctx) {
   const form = await request.formData();
   const token = String(form.get("token") || "");
   if (!/^[0-9a-f]{64}$/.test(token)) return redirect(url, "/link-ungueltig");
@@ -85,7 +85,25 @@ async function confirm(request, env, url) {
      WHERE token_hash = ? AND confirmed_at IS NULL AND token_sent_at >= datetime('now', ?)
      RETURNING email`
   ).bind(await sha256(token), TOKEN_TTL).first();
+  // Slack-Benachrichtigung erst, wenn die Anmeldung bestätigt ist (blockiert die Weiterleitung nicht)
+  if (row && env.SLACK_WEBHOOK_URL) ctx.waitUntil(notifySlack(env, row.email));
   return redirect(url, row ? "/bestaetigt" : "/link-ungueltig");
+}
+
+async function notifySlack(env, email) {
+  try {
+    // Slack-Steuerzeichen maskieren, damit die Adresse nicht als Link/Mention interpretiert wird
+    const safe = email.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM waitlist WHERE confirmed_at IS NOT NULL").first();
+    const res = await fetch(env.SLACK_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: `Neue Anmeldung auf der svhub-Warteliste: ${safe} (insgesamt ${count.n} bestätigt)` }),
+    });
+    if (!res.ok) console.error("Slack webhook failed", res.status, await res.text());
+  } catch (err) {
+    console.error("Slack webhook error", err);
+  }
 }
 
 function redirect(url, path) {
