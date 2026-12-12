@@ -11,6 +11,8 @@
       "database_id": "00000000-0000-0000-0000-000000000000"
     }
   ],
+  // Bestätigungsmails (Double-Opt-In) über Cloudflare Email Sending; mail.svhub.at muss dafür aktiviert sein (Apex-Mail bleibt bei IONOS).
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["warteliste@mail.svhub.at"] }],
   "routes": [
     { "pattern": "svhub.at", "custom_domain": true },
     { "pattern": "www.svhub.at", "custom_domain": true }
