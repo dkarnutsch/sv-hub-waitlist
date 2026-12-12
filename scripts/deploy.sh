@@ -12,3 +12,7 @@ fi
 sed -i "s/00000000-0000-0000-0000-000000000000/$ID/" wrangler.jsonc
 npx wrangler d1 migrations apply DB --remote
 npx wrangler deploy
+# Optional: Slack-Benachrichtigung bei neuen Anmeldungen (Incoming-Webhook-URL als Worker-Secret)
+if [ -n "${SLACK_WEBHOOK_URL:-}" ]; then
+  printf '%s' "$SLACK_WEBHOOK_URL" | npx wrangler secret put SLACK_WEBHOOK_URL
+fi
