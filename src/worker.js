@@ -1,4 +1,4 @@
-const FROM = { email: "warteliste@svhub.at", name: "svhub" };
+const FROM = { email: "warteliste@mail.svhub.at", name: "svhub" };
 const REPLY_TO = "kontakt@svhub.at";
 const TOKEN_TTL = "-7 days"; // Bestätigungslink gilt 7 Tage, danach wird der Eintrag gelöscht
 const RESEND_AFTER = "-10 minutes"; // Mails an dieselbe Adresse höchstens alle 10 Minuten

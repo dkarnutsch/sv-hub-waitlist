@@ -11,11 +11,13 @@ Einmalig im Repo unter Settings › Secrets and variables › Actions:
 - Secret `CLOUDFLARE_API_TOKEN` (Rechte: Workers Scripts, D1, Workers Routes, Zone DNS – jeweils Edit)
 - Variable `CLOUDFLARE_ACCOUNT_ID`
 
-Einmalig für die Bestätigungsmails (Double-Opt-In) Email Sending für die Domain aktivieren (legt SPF/DKIM-Einträge an), im Dashboard unter Email Service oder mit:
+Einmalig für die Bestätigungsmails (Double-Opt-In) Email Sending für die Subdomain `mail.svhub.at` aktivieren (legt dort SPF/DKIM-Einträge an), im Dashboard unter Email Service oder mit:
 
 ```bash
-npx wrangler email sending enable svhub.at
+npx wrangler email sending enable mail.svhub.at
 ```
+
+Versendet wird von `warteliste@mail.svhub.at`, Antworten gehen an `kontakt@svhub.at`. Die MX/SPF-Einträge der Apex-Domain `svhub.at` (Postfächer bei IONOS) bleiben unberührt.
 
 Die Zone svhub.at muss im selben Cloudflare-Account liegen; bestehende DNS-Einträge für `svhub.at` / `www` vorher entfernen.
 
