@@ -11,6 +11,12 @@ Einmalig im Repo unter Settings › Secrets and variables › Actions:
 - Secret `CLOUDFLARE_API_TOKEN` (Rechte: Workers Scripts, D1, Workers Routes, Zone DNS – jeweils Edit)
 - Variable `CLOUDFLARE_ACCOUNT_ID`
 
+Einmalig für die Bestätigungsmails (Double-Opt-In) Email Sending für die Domain aktivieren (legt SPF/DKIM-Einträge an), im Dashboard unter Email Service oder mit:
+
+```bash
+npx wrangler email sending enable svhub.at
+```
+
 Die Zone svhub.at muss im selben Cloudflare-Account liegen; bestehende DNS-Einträge für `svhub.at` / `www` vorher entfernen.
 
 ## Lokal
@@ -22,6 +28,10 @@ npm run dev
 
 ## Warteliste ansehen / exportieren
 
+Anmeldungen zählen erst nach Klick auf den Bestätigungslink (Double-Opt-In). Nur bestätigte Adressen anschreiben:
+
 ```bash
-npx wrangler d1 execute svhub-waitlist --remote --command "SELECT * FROM waitlist ORDER BY created_at"
+npx wrangler d1 execute svhub-waitlist --remote --command "SELECT email, created_at, confirmed_at FROM waitlist WHERE confirmed_at IS NOT NULL ORDER BY created_at"
 ```
+
+Unbestätigte Einträge werden nach 7 Tagen automatisch gelöscht (bei der nächsten Anmeldung).
